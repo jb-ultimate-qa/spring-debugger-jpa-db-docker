@@ -1,0 +1,11 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: spring-debugger-jpa-db-docker
+      POSTGRES_USER: demo-user
+      POSTGRES_PASSWORD: demo-pass
+    ports:
+      # Random host port: avoids clashing with a locally installed PostgreSQL on 5432.
+      # Spring Boot Docker Compose support detects the mapped port automatically.
+      - "5432"
