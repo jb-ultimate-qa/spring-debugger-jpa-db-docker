@@ -6,6 +6,17 @@ services:
       POSTGRES_USER: demo-user
       POSTGRES_PASSWORD: demo-pass
     ports:
-      # Random host port: avoids clashing with a locally installed PostgreSQL on 5432.
-      # Spring Boot Docker Compose support detects the mapped port automatically.
-      - "5432"
+      - "25432:5432"
+    volumes:
+      # Scripts run in alphabetical order on first start (empty data volume):
+      # e.g. ddl_Book.sql
+      - ./src/main/resources/sql-scripts:/docker-entrypoint-initdb.d:ro
+      - spring-debugger-jpa-db-volume:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo-user -d spring-debugger-jpa-db-docker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  spring-debugger-jpa-db-volume:
