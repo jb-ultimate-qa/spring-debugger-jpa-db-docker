@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: spring-debugger-jpa-db-docker
+
+  datasource:
+    url: jdbc:postgresql://localhost:25432/spring-debugger-jpa-db-docker
+    username: demo-user
+    password: demo-pass
+    driverClassName: org.postgresql.Driver
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: none
